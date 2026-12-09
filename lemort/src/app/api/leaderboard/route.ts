@@ -29,17 +29,32 @@ export async function GET() {
       body: new URLSearchParams({
         action: "wbgetentities",
         ids: ids.join("|"),
-        props: "claims",
+        props: "claims|labels|sitelinks",
+        languages: "en",
+        sitefilter: "enwiki",
         format: "json",
       }).toString(),
     });
     const data = (await res.json()) as {
-      entities?: Record<string, { claims?: { P570?: { mainsnak?: { datavalue?: { value?: { time?: string } } } }[] } }>;
+      entities?: Record<string, {
+        claims?: { P570?: { mainsnak?: { datavalue?: { value?: { time?: string } } } }[] };
+        labels?: { en?: { value?: string } };
+        sitelinks?: { enwiki?: { title?: string } };
+      }>;
     };
 
     const statuses: Record<string, Status> = {};
-    for (const id of ids) {
-      const time = data.entities?.[id]?.claims?.P570?.[0]?.mainsnak?.datavalue?.value?.time;
+    for (const person of MOCK_PEOPLE) {
+      const id = person.wikidataId;
+      const entity = id ? data.entities?.[id] : undefined;
+      if (!entity) continue;
+      // Guard against a wrong seed ID: only trust the entity if its name matches ours
+      const wikiName = entity.labels?.en?.value ?? entity.sitelinks?.enwiki?.title ?? "";
+      if (!namesMatch(person.name, wikiName)) {
+        console.warn(`[/api/leaderboard] ${id} is "${wikiName}", not "${person.name}" — fix the seed ID`);
+        continue;
+      }
+      const time = entity.claims?.P570?.[0]?.mainsnak?.datavalue?.value?.time;
       // Wikidata times look like "+2026-12-05T00:00:00Z"
       const diedAt = time ? time.replace(/^\+/, "").slice(0, 10) : null;
       statuses[id] = { status: time ? "dead" : "alive", diedAt };
@@ -52,4 +67,12 @@ export async function GET() {
     // Fall back to the seed data's own statuses
     return NextResponse.json({ statuses: cache?.statuses ?? {} });
   }
+}
+
+// "King Charles III" vs "Charles III", "Beyoncé" vs "Beyoncé Knowles": match on shared surname-ish word
+function namesMatch(ours: string, theirs: string): boolean {
+  const words = (s: string) =>
+    s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+  const theirWords = new Set(words(theirs));
+  return words(ours).some((w) => theirWords.has(w));
 }

@@ -74,7 +74,9 @@ export default function MainContent() {
         const statuses = data.statuses ?? {};
         setLeaderboard(MOCK_PEOPLE.map((p) => {
           const live = p.wikidataId ? statuses[p.wikidataId] : undefined;
-          return live ? { ...p, status: live.status, diedAt: live.diedAt ?? p.diedAt } : p;
+          // Death is permanent: live data can mark someone dead, never bring them back
+          if (!live || p.status === "dead") return p;
+          return { ...p, status: live.status, diedAt: live.diedAt ?? p.diedAt };
         }));
       })
       .catch(() => {});
