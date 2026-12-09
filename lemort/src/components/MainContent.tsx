@@ -65,6 +65,21 @@ export default function MainContent() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  // Live alive/dead status for the leaderboard's seed people
+  const [leaderboard, setLeaderboard] = useState<MockPerson[]>(MOCK_PEOPLE);
+  useEffect(() => {
+    fetch("/api/leaderboard")
+      .then((r) => r.json())
+      .then((data: { statuses?: Record<string, { status: "alive" | "dead"; diedAt: string | null }> }) => {
+        const statuses = data.statuses ?? {};
+        setLeaderboard(MOCK_PEOPLE.map((p) => {
+          const live = p.wikidataId ? statuses[p.wikidataId] : undefined;
+          return live ? { ...p, status: live.status, diedAt: live.diedAt ?? p.diedAt } : p;
+        }));
+      })
+      .catch(() => {});
+  }, []);
+
   // Load watches from DB when user signs in
   useEffect(() => {
     if (!user) return;
@@ -167,7 +182,7 @@ export default function MainContent() {
     }, 700);
   }, [query, searchPath]);
 
-  const allKnownPeople = [...MOCK_PEOPLE, ...watchedReal];
+  const allKnownPeople = [...leaderboard, ...watchedReal];
   const followedPeople = allKnownPeople.filter((p) => following.has(p.id));
   const livingFirst = [
     ...followedPeople.filter((p) => p.status === "alive"),
@@ -399,7 +414,7 @@ export default function MainContent() {
           )}
 
           {tab === "leaderboard" && (
-            <LeaderboardTab people={MOCK_PEOPLE} onSelect={handleFollow} />
+            <LeaderboardTab people={leaderboard} onSelect={handleFollow} />
           )}
         </>
       )}
