@@ -53,6 +53,11 @@ export async function POST(req: NextRequest) {
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
+  const names = (persons ?? []).map((p) => p.name).filter(Boolean);
+  const description = names.length === 1
+    ? `Les Morts · Watching ${names[0]}`
+    : `Les Morts · Watching ${metaIds.length} people${names.length ? `: ${names.join(", ")}` : ""}`;
+
   const intent = await stripe.paymentIntents.create({
     amount: metaIds.length * 100,
     currency: "usd",
@@ -63,6 +68,8 @@ export async function POST(req: NextRequest) {
       phone: phone ?? "",
     },
     receipt_email: email ?? undefined,
+    description: description.slice(0, 1000),
+    statement_descriptor_suffix: "WATCH",
     automatic_payment_methods: {
       enabled: true,
       allow_redirects: "never",

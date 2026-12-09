@@ -62,6 +62,8 @@ export async function POST(req: NextRequest) {
       phone: phone ?? "",
     },
     receipt_email: email ?? undefined,
+    description: `Les Morts · Watching ${name.trim()}`,
+    statement_descriptor_suffix: "WATCH",
     automatic_payment_methods: {
       enabled: true,
       allow_redirects: "never",
