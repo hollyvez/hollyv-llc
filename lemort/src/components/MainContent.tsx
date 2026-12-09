@@ -51,6 +51,20 @@ export default function MainContent() {
 
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // "#leaderboard" links (homepage nav, shared links) open the leaderboard tab
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === "#leaderboard") {
+        setSearchPath("famous");
+        setQuery("");
+        setTab("leaderboard");
+      }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   // Load watches from DB when user signs in
   useEffect(() => {
     if (!user) return;
@@ -66,7 +80,7 @@ export default function MainContent() {
       }) => {
         if (data.personIds?.length) {
           setFollowing((prev) => new Set(Array.from(prev).concat(data.personIds)));
-          setTab("following"); // user has watches — land on following tab
+          if (window.location.hash !== "#leaderboard") setTab("following"); // user has watches — land on following tab
         }
         if (data.persons?.length) {
           setWatchedReal((prev) => {
@@ -230,7 +244,7 @@ export default function MainContent() {
   const displayList = showingSearch ? searchResults : [];
 
   return (
-    <div className="max-w-md mx-auto px-4 pb-16">
+    <div id="watch" className="max-w-md mx-auto px-4 pt-8 pb-16 scroll-mt-4">
       {/* Auth bar */}
       {!sessionLoading && (
         <div className="flex justify-end mb-2">
@@ -337,7 +351,7 @@ export default function MainContent() {
       {/* Tabs — only when not searching */}
       {!showingSearch && searchPath === "famous" && (
         <>
-          <div className="flex gap-6 mb-4 border-b border-[#e8e4dc]">
+          <div id="leaderboard" className="flex gap-6 mb-4 border-b border-[#e8e4dc] scroll-mt-4">
             {(["following", "leaderboard"] as Tab[]).map((t) => (
               <button
                 key={t}
