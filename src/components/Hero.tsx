@@ -5,8 +5,8 @@ import { LinkedinIcon, Calendar, Mail, Phone } from "lucide-react";
 
 export const Hero = () => {
   return (
-    <div className="relative min-h-screen bg-navy text-white flex flex-col justify-between">
-      <div className="container mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div className="relative bg-navy text-white flex flex-col">
+      <div className="container mx-auto px-6 pt-24 pb-12 grid md:grid-cols-2 gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -96,8 +96,16 @@ export const Hero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4 }}
-        className="w-full px-6 pb-8 mt-8 md:mt-0"
+        className="w-full px-6 pb-20"
       >
+        <div className="flex items-center justify-center gap-4 max-w-md mx-auto mb-10" aria-hidden="true">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-coral" />
+          <svg width="44" height="22" viewBox="0 0 44 22" fill="none" className="text-coral">
+            <path d="M2 21 L15 5 L21 12 L27 3 L42 21" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M24 7.5 L27 3 L30 7.5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="currentColor" fillOpacity="0.35" />
+          </svg>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-coral" />
+        </div>
         <blockquote className="text-center max-w-2xl mx-auto">
           <p className="text-xl italic text-gray-300 mb-4">
             "Holly helped us to create a focused product strategy that changed the trajectory of our company. And she's also just really great to work with. I can't recommend hiring her enough."
