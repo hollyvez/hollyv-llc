@@ -72,7 +72,7 @@ export const Built = () => (
     <div className="container mx-auto px-6">
       <h2 className="text-4xl font-bold text-center mb-4 text-navy">Things I've Built</h2>
       <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-        I build what I advise on. A few things I've shipped recently.
+        My own projects, built hands-on. I can advise on building because I'm still doing it myself.
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {ITEMS.map((item) =>
