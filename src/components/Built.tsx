@@ -38,7 +38,7 @@ const ITEMS: Item[] = [
   },
   {
     title: "Boulder Startup Week",
-    blurb: "Rebuilt the website for Colorado's biggest free startup week. I also built onboarding and profiles for Revel, Ryan's events platform behind it.",
+    blurb: "Rebuilt the website for Colorado's biggest free startup week. I also built onboarding and profiles for Revel, the events platform behind it.",
     label: "boulderstartupweek.com",
     href: "https://boulderstartupweek.com",
     icon: CalendarDays,
