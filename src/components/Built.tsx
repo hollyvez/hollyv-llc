@@ -30,10 +30,10 @@ const ITEMS: Item[] = [
     icon: Radio,
   },
   {
-    title: "One Product Philosopher",
+    title: "One AI Philosopher",
     blurb: "A home for my writing on AI, product, and what it means to build thoughtfully.",
-    label: "oneproductphilosopher.com",
-    href: "https://oneproductphilosopher.com",
+    label: "oneaiphilosopher.com",
+    href: "https://oneaiphilosopher.com",
     icon: Feather,
   },
   {
