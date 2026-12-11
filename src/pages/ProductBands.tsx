@@ -82,7 +82,7 @@ const ProductBands = () => {
 
   useEffect(() => {
     document.title = "Product Bands | HollyV, LLC";
-    return () => { document.title = "HollyV, LLC"; };
+    return () => { document.title = "Holly Vezina | Fractional Head of Product & CPO | HollyV, LLC"; };
   }, []);
 
   useEffect(() => {
